@@ -1,34 +1,40 @@
 input,value,unit,basis,used_in_section,source,link
-Grid intensity Brazil 2025,0.110,kg CO2e/kWh,published,C K L M R S,Ember 2026,https://ember-energy.org/latest-insights/global-electricity-review-2026/
-Grid intensity European Union 2025,0.210,kg CO2e/kWh,published,C S,Ember 2026,https://ember-energy.org/latest-insights/global-electricity-review-2026/
-Grid intensity world average 2025,0.458,kg CO2e/kWh,published,all,Ember 2026,https://ember-energy.org/latest-insights/global-electricity-review-2026/
-Grid intensity India 2025,0.670,kg CO2e/kWh,published,C K L M R S,Ember 2026,https://ember-energy.org/latest-insights/global-electricity-review-2026/
-Occupancy sensor embodied carbon,1.4 (0.6 to 3.2),kg CO2e,published,B C I to S,Pirson and Bol 2021,https://doi.org/10.1016/j.jclepro.2021.128966
+Grid intensity Brazil 2025,0.110,kg CO2e/kWh,published,D E F G,Ember 2026,https://ember-energy.org/latest-insights/global-electricity-review-2026/
+Grid intensity European Union 2025,0.210,kg CO2e/kWh,published,D E,Ember 2026,https://ember-energy.org/latest-insights/global-electricity-review-2026/
+Grid intensity world average 2025,0.458,kg CO2e/kWh,published,A D E F G,Ember 2026,https://ember-energy.org/latest-insights/global-electricity-review-2026/
+Grid intensity India 2025,0.670,kg CO2e/kWh,published,D E F G,Ember 2026,https://ember-energy.org/latest-insights/global-electricity-review-2026/
+Occupancy sensor embodied carbon,1.4 (0.6 to 3.2),kg CO2e,published,C D,Pirson and Bol 2021,https://doi.org/10.1016/j.jclepro.2021.128966
 Small UAV embodied carbon,14.1 (6.1 to 23.4),kg CO2e,published,B,Pirson and Bol 2021,https://doi.org/10.1016/j.jclepro.2021.128966
-Smart metering system production,82,kg CO2e,published,B to S,Weigel et al. 2021,https://doi.org/10.3390/su13126834
-Smart metering system full life cycle,558,kg CO2e,published,F,Weigel et al. 2021,https://doi.org/10.3390/su13126834
-Smart metering system service life,18,years,published,B to S,Weigel et al. 2021,https://doi.org/10.3390/su13126834
-Gateway share of metering system production,75,%,published,B P,Weigel et al. 2021,https://doi.org/10.3390/su13126834
-Gateway embodied carbon,6.5,kg CO2e,published,C I to S,Gaggero et al. 2026,https://doi.org/10.3390/su18010121
-Gateway power,2.1,W,published,C I to S,Bertoldi and Lejeune 2021,https://doi.org/10.2760/10053
+Smart metering system production,82,kg CO2e,published,B to G,Weigel et al. 2021,https://doi.org/10.3390/su13126834
+Smart metering system full life cycle,558,kg CO2e,published,B,Weigel et al. 2021,https://doi.org/10.3390/su13126834
+Smart metering system service life,18,years,published,B to G,Weigel et al. 2021,https://doi.org/10.3390/su13126834
+Gateway share of metering system production,75,%,published,B D E F G,Weigel et al. 2021,https://doi.org/10.3390/su13126834
 EV charger full life cycle,65.4,kg CO2e,published,B,Wallbox,manufacturer LCA report for product PLP1-0-2-2-9-002
-Vehicle ECU production (work machines),154,kg CO2e,published,B,Kleiven and Henriksson 2024,https://odr.chalmers.se/items/b08d7a15-c605-44b1-aaa4-d21ac2f3b5f1
 Battery electric car production,10400,kg CO2e,published,B,Negri and Bieker 2025,https://theicct.org/publication/electric-cars-life-cycle-analysis-emissions-europe-jul25/
 Smart meter own electricity use,17.8,kWh/year,published,A,Gaehrs et al. 2021,https://www.umweltbundesamt.de/publikationen/erkenntnisse-zu-umweltwirkungen-von-smart-metern
-BLE key establishment ML-KEM highest case,2633,microjoule,published,A,Liu et al. 2026,https://doi.org/10.48550/arXiv.2602.18708
-BLE key establishment P-256,328,microjoule,published,A,Liu et al. 2026,https://doi.org/10.48550/arXiv.2602.18708
-ESP32 handshake Kyber-512 and ECDH,38 and 12,mJ,published (quoted in a review),A,Gullu and Sogut 2026,https://doi.org/10.3390/electronics15204652
-Raspberry Pi 5 connection over 5G,180,mJ,published,A Q,Hoque and Aydeger 2026,https://doi.org/10.48550/arXiv.2607.03988
+BLE key establishment ML-KEM highest case,2633,microjoule,published,A,Liu et al. 2026,https://doi.org/10.1145/3774906.3802784
+BLE key establishment P-256,328,microjoule,published,A,Liu et al. 2026,https://doi.org/10.1145/3774906.3802784
 SLH-DSA-SHA2-128s signature highest case,7.2222,J,published,A,Gillot et al. 2026,https://doi.org/10.3390/cryptography10040055
-Cortex-M4 handshake Dilithium and Kyber,15.01,mJ,published,N Q,Tasopoulos et al. 2023,https://doi.org/10.1145/3587135.3592821
-Cortex-M4 handshake SPHINCS+ small,11.76786,J,published,N Q,Tasopoulos et al. 2023,https://doi.org/10.1145/3587135.3592821
-Professional UAV mass-based factors,see section O,kg CO2e,published,O,Figliozzi 2017,https://doi.org/10.1016/j.trd.2017.09.011
-Remaining service life,8 (2 to 10),years,assumed,C I to S,,
-Sensor service life,10 (8 to 15),years,assumed,B to S,,
+Cortex-M4 handshake Dilithium and Kyber,15.01,mJ,published,A,Tasopoulos et al. 2023,https://doi.org/10.1145/3587135.3592821
+Cortex-M4 handshake SPHINCS+ small,11.76786,J,published,A,Tasopoulos et al. 2023,https://doi.org/10.1145/3587135.3592821
+Professional UAV without batteries,56,kg CO2e,published,B,Figliozzi 2017,https://doi.org/10.1016/j.trd.2017.09.011
 Small UAV service life,5,years,assumed,B,,
-Operations per year,8760,per year,assumed (one per hour),A N Q,,
-Module share of device production,20 (10 to 40 in the article),%,assumed,P R S,,
-Gateway service life,10,years,assumed,R,,
-Added power of an updated existing gateway,0.1,W,assumed,K R,,
-Energy per firmware update,100,J,assumed,Q,,
-Firmware updates,4,per year,assumed,Q,,
+Operations per year,8760,per year,assumed (one per hour),A,,
+Module share of device production,20,%,assumed,E,,
+Added power of an updated existing gateway,0.1,W,assumed,D G,,
+Energy per firmware update,100,J,assumed,A,,
+Firmware updates,4,per year,assumed,A,,
+Metering-grade gateway power,8,W,published,D F G,Weigel et al. 2021,https://doi.org/10.3390/su13126834
+Metering-grade gateway electricity use,8.5,kWh/year,assumed in the source,D E G,Gaehrs et al. 2021,https://www.umweltbundesamt.de/publikationen/erkenntnisse-zu-umweltwirkungen-von-smart-metern
+Metering system electricity use,26,kWh/year,published,E,Gaehrs et al. 2021,https://www.umweltbundesamt.de/publikationen/erkenntnisse-zu-umweltwirkungen-von-smart-metern
+Meter power,2.4,W,published,E,Weigel et al. 2021,https://doi.org/10.3390/su13126834
+Board-class gateway power,2.1,W,published,D to G,Bertoldi and Lejeune 2021,https://doi.org/10.2760/10053
+Board-class gateway embodied carbon,6.5 (6 to 10),kg CO2e,assumed; range quoted in the source,D to G,Gaggero et al. 2026,https://doi.org/10.3390/su18010121
+"ESP32 handshakes per joule, post-quantum and classical",56.5 and 52.1,1/J,published,A,Gillot et al. 2026 (TLS on ESP32),https://doi.org/10.48550/arXiv.2610.27766
+Cortex-M4 handshake classical,18.24,mJ,published,A,Tasopoulos et al. 2023,https://doi.org/10.1145/3587135.3592821
+"Raspberry Pi 5 connection over 5G, 1 client, post-quantum and classical",180 and 176,mJ,published,A,Hoque and Aydeger 2026,https://doi.org/10.1109/LCN67947.2026.11660817
+"Raspberry Pi 5 connection over 5G, 4 clients, post-quantum and classical",126 and 133,mJ,published,A,Hoque and Aydeger 2026,https://doi.org/10.1109/LCN67947.2026.11660817
+Professional UAV service life,3,years,estimated in the source,B,Figliozzi 2017,https://doi.org/10.1016/j.trd.2017.09.011
+Battery electric car service life,20,years,published,B,Negri and Bieker 2025,https://theicct.org/publication/electric-cars-life-cycle-analysis-emissions-europe-jul25/
+Remaining service life,8 (2 to 10),years,assumed,A C to G,,
+Low-carbon device service life,10,years,assumed,C D,,

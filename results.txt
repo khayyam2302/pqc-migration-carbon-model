@@ -1,119 +1,73 @@
-A. Yearly energy and carbon of security operations (world average grid)
-  BLE: ML-KEM worst case minus P-256, hourly [liu]           20.2 J     0.0056 Wh        2.57 mg CO2e
-  BLE: ML-KEM worst case, whole exchange, hourly             23.1 J     0.0064 Wh        2.93 mg CO2e
-  ESP32: Kyber-512 minus ECDH handshake, hourly [gullu]      227.8 J     0.0633 Wh       28.98 mg CO2e
-  Pi 5 over 5G: ML-KEM+ML-DSA connection, hourly [hoque]     1576.8 J     0.4380 Wh      200.60 mg CO2e
-  Pi 5 over 5G: difference to P-256, hourly                  35.0 J     0.0097 Wh        4.46 mg CO2e
-  Pi Zero: SLH-DSA-SHA2-128s signature, hourly [gillot]    63266.5 J    17.5740 Wh     8048.90 mg CO2e
-  Pi Zero: SLH-DSA-SHA2-128s signature, daily              2636.1 J     0.7323 Wh      335.37 mg CO2e
-  Smart meter own use: 17.8 kWh/yr = 8.15 kg CO2e/yr
-B. Embodied carbon forfeited per year of early replacement: C/L
-  Occupancy sensor                    0.060    0.140    0.320 kg per year
-  Small UAV                           1.220    2.820    4.680 kg per year
-  EV charger (whole life cycle)       6.540    6.540    6.540 kg per year
-  Smart meter with gateway            4.556    4.556    4.556 kg per year
-  Smart meter, gateway part           3.417    3.417    3.417 kg per year
-  Vehicle ECU                         7.700    7.700    7.700 kg per year
-  Battery electric car              520.000  520.000  520.000 kg per year
-C. Retrofit break-even, R = 8 years, gateway 6.5 kg [gaggero], 2.1 W [coc]
-  Gateway electricity 18.4 kWh/yr
-  Brazil  gateway total   22.7 kg; Occupancy sensor: replace 1.12 kg, N >= 21 (range 9-48); Smart meter with gateway: replace 36.44 kg, N >= 1 (range 1-1)
-  EU      gateway total   37.4 kg; Occupancy sensor: replace 1.12 kg, N >= 34 (range 15-78); Smart meter with gateway: replace 36.44 kg, N >= 2 (range 2-2)
-  World   gateway total   73.9 kg; Occupancy sensor: replace 1.12 kg, N >= 66 (range 29-154); Smart meter with gateway: replace 36.44 kg, N >= 3 (range 3-3)
-  India   gateway total  105.1 kg; Occupancy sensor: replace 1.12 kg, N >= 94 (range 42-219); Smart meter with gateway: replace 36.44 kg, N >= 3 (range 3-3)
-  World grid, 5 W gateway (ASSUMED): 167.0 kg; sensor N >= 150, meter N >= 5
-D. Break-even efficiency gain for a smart meter
-  Brazil: new unit must save 41.4 kWh per year
-  EU: new unit must save 21.7 kWh per year
-  World: new unit must save 9.9 kWh per year
-  India: new unit must save 6.8 kWh per year
-E. Fleet example: 1 million smart meters retired 5 years early: 22.8 kt CO2e
-F. Use phase of smart meter: 476 kg; 14.7% production
-G. Size ratios: ML-KEM-768 ct/32 = 34.0 ; ML-DSA-44 sig/64 = 37.8 ; SLH-DSA-128s/64 = 122.75
-H. Ratio of sensor annualized embodied to hourly BLE extra: 54499
-I. Sensitivity of the break-even number (world average grid unless stated)
-  Gateway: 147.2 kWh, 67.4 kg electricity + 6.5 kg embodied = 73.9 kg
-  base case                                  total   73.9 kg; sensor N >= 66, metering system N >= 3
-  grid falls linearly by 50% over 8 years    total   57.1 kg; sensor N >= 51, metering system N >= 2
-  carbon-free electricity (limit)            total    6.5 kg; sensor N >= 6, metering system N >= 1
-  gateway replaced once                      total   80.4 kg; sensor N >= 72, metering system N >= 3
-  New meter saves 5 kWh/yr: replacement 18.1 kg, metering system N >= 5
-  18 years, 3 gateways, constant grid                total  171.2 kg; replacement 82.0 kg; N >= 3
-  18 years, 3 gateways, grid falls linearly to zero  total   95.3 kg; replacement 82.0 kg; N >= 2
-J. Three carbon-accounting views of early replacement (R = 8 years, equal electricity use)
-  Occupancy sensor: brought forward 1.4 kg by 8 years; annualized 1.12 kg
-    horizon  8 y: 1 against 0 units, difference 1.4 kg
-    horizon 10 y: 1 against 1 units, difference 0.0 kg
-    horizon 18 y: 2 against 1 units, difference 1.4 kg
-    horizon 20 y: 2 against 2 units, difference 0.0 kg
-    mean over horizons spanning one full cycle: 1.12 kg (equals C*R/L)
-  Smart metering system: brought forward 82 kg by 8 years; annualized 36.44 kg
-    horizon  8 y: 1 against 0 units, difference 82.0 kg
-    horizon 18 y: 1 against 1 units, difference 0.0 kg
-    horizon 26 y: 2 against 1 units, difference 82.0 kg
-    horizon 36 y: 2 against 2 units, difference 0.0 kg
-    mean over horizons spanning one full cycle: 36.44 kg (equals C*R/L)
-K. Gateway cases (8 years, world average grid): total kg, sensors, metering systems
-  New dedicated gateway (central)                              73.9    66    3
-  Existing gateway, firmware update, +0.1 W (ASSUMED)           3.2     3    1
-  Existing gateway swapped for one with equal power             6.5     6    1
-  New gateway, 25% of burden allocated to this task (ASSUMED)   18.5    17    1
-  New gateway replaced once                                    80.4    72    3
-L. One-at-a-time sensitivity
-  grid 110                                                     22.7    21    1
-  grid 670                                                    105.1    94    3
-  power 1 W                                                    38.6    35    2
-  power 5 W                                                   167.0   150    5
-  gateway embodied 6                                           73.4    66    3
-  gateway embodied 10                                          77.4    70    3
-  remaining life 2 years                                       23.4    84    3
-  remaining life 4 years                                       40.2    72    3
-  remaining life 10 years                                      90.8    65    2
-  sensor embodied 0.6 / meter 41 (-50%, ASSUMED)               73.9   154    5
-  sensor embodied 3.2 / meter 123 (+50%, ASSUMED)              73.9    29    2
-  sensor life 8 / meter life 12                                73.9    53    2
-  sensor life 15 / meter life 20                               73.9    99    3
-  half of remaining service recovered by reuse                 73.9   132    5
-  floor for long R: 60.2 sensors, 1.85 metering systems
-M. Combined scenarios
-  favors retrofit: 110 g, 1 W, 6 kg, high device carbon        13.7     6    1
-  central                                                      73.9    66    3
-  favors replacement: 670 g, 5 W, 10 kg, low device carbon    244.8   510   14
-N. Additional yearly equivalents, hourly operation
-  Cortex-M4 TLS, Dilithium+Kyber level 1, mutual, client [tasopoulos2023]      131.5 J     0.0365 Wh       16.73 mg CO2e
-    difference to ECDSA+ECDHE                               -28.3 J    -0.0079 Wh       -3.60 mg CO2e
-  Cortex-M4 TLS, SPHINCS+ small, mutual, client          103086.5 J    28.6351 Wh    13114.89 mg CO2e
-O. Professional UAV [figliozzi2017]: batteries 435 kg, airframe and other 5.5 kg per kg tare; 56/3 = 18.7, 491/3 = 164 kg per year
-P. Module replacement: kappa*n*C_mod, installation and electricity change set to zero
-  Sensor: full replacement 1.12 kg; module at 20% 0.28 kg; module wins while its share is below R/L = 80% (1.12 kg)
-    new gateway beats the module from N = 264; beats full replacement from N = 66
-  Metering system: full replacement 36.44 kg; module at 20% 16.40 kg; module wins while its share is below R/L = 44% (36.44 kg)
-    new gateway beats the module from N = 5; beats full replacement from N = 3
-  Metering gateway part, 61.5 kg: retired with the meter 61.5 kg; used for its full 18 years 27.3 kg; whole system 36.4 kg
-    share 75%: needs R > 13.5 years to beat full replacement when it retires with the meter
-Q. Operating term of PQC over eight years, world average grid: R*I*(E_crypto + E_comm + E_update)
-  Cortex-M4 lattice handshake, whole           0.54 g; sensor threshold if replacement alone carries it: 66
-  Pi 5 connection over 5G, whole               2.01 g; sensor threshold if replacement alone carries it: 66
-  Cortex-M4 SPHINCS+ handshake, whole        105.33 g; sensor threshold if replacement alone carries it: 61
-  updates alone: 0.41 g; energy equal to replacing one sensor: 0.306 kWh a year
-R. Scenarios, kg CO2e per device; module share 20%; gateway life 10 years (ASSUMED)
-  scenario                           exist   new | s.mod s.full | m.mod m.full
-  Central                             0.16   3.70 | 0.28 1.12 | 16.4 36.4
-  Low-carbon grid, 110 g              0.04   1.13 | 0.28 1.12 | 16.4 36.4
-  High-carbon grid, 670 g             0.23   5.26 | 0.28 1.12 | 16.4 36.4
-  Short remaining life, 2 years       0.04   1.17 | 0.28 0.28 | 16.4 9.1
-  Long remaining life, 10 years       0.20   4.54 | 0.28 1.40 | 16.4 45.6
-  Low utilization, 3 devices          1.07  24.63 | 0.28 1.12 | 16.4 36.4
-  High utilization, 100 devices       0.03   0.74 | 0.28 1.12 | 16.4 36.4
-S. Contours of N* for the sensor: gateway power (W) at which N* takes the given value
-  N*= 20: R=2: -0.11, R=4: 0.29, R=6: 0.43, R=8: 0.50, R=10: 0.54
-  N*= 40: R=2: 0.59, R=4: 0.99, R=6: 1.13, R=8: 1.19, R=10: 1.23
-  N*= 66: R=2: 1.49, R=4: 1.90, R=6: 2.03, R=8: 2.10, R=10: 2.14
-  N*=100: R=2: 2.68, R=4: 3.08, R=6: 3.22, R=8: 3.29, R=10: 3.33
-  N*=150: R=2: 4.42, R=4: 4.83, R=6: 4.96, R=8: 5.03, R=10: 5.07
-  N*=200: R=2: 6.17, R=4: 6.57, R=6: 6.71, R=8: 6.78, R=10: 6.82
-   Map for metering, R = 8: N at which a new gateway equals full replacement and a 20% module
-  Brazil: 0.62, 1.38
-  EU: 1.03, 2.28
-  World: 2.03, 4.51
-  India: 2.88, 6.41
+A. Yearly emissions at one operation per hour, world average grid (whole, increment)
+  BLE key establishment, ML-KEM highest case [Liu]             2.63 mJ       2.9 mg       2.30 mJ       2.6 mg
+  Cortex-M4 handshake, Kyber + Dilithium [Tasopoulos]         15.01 mJ      16.7 mg      -3.23 mJ      -3.6 mg
+  ESP32 handshake, ML-KEM-512 + ML-DSA-44 [Gillot TLS]        17.70 mJ      19.7 mg      -1.49 mJ      -1.7 mg
+  Pi 5 connection over 5G, 1 client [Hoque]                  180.00 mJ     200.6 mg       4.00 mJ       4.5 mg
+  Pi 5 connection over 5G, 4 clients [Hoque]                 126.00 mJ     140.4 mg      -7.00 mJ      -7.8 mg
+  SLH-DSA-SHA2-128s signature, Pi Zero [Gillot energy]      7222.20 mJ    8048.9 mg 
+  Cortex-M4 handshake, Kyber + SPHINCS+ [Tasopoulos]       11767.86 mJ   13114.9 mg   11749.62 mJ   13094.6 mg
+  Smart meter alone, 17.8 kWh/year [Gaehrs]: 8.15 kg
+  Firmware updates, 4 a year at 100 J (ASSUMED), over 8 years: 0.41 g
+  Hourly SPHINCS+ sessions over 8 years, increment: 104.8 g
+B. Embodied carbon allocated per lost year, C/L
+  Metering system                                      4.56 kg
+  Metering gateway unit                                3.42 kg
+  Meter only                                           1.14 kg
+  EV charger, whole life cycle [Wallbox]               6.54 kg
+  Consumer UAV [Pirson], life ASSUMED                  2.82 kg
+  Professional UAV without batteries [Figliozzi]      18.67 kg
+  Battery car [Negri]                                520.00 kg
+  One million metering systems retired five years early: 22.8 kt
+  Metering production share of life cycle: 14.7%
+C. Three accounting views of early replacement (R = 8 years)
+  Low-carbon device: allocated 1.12 kg; mean over one replacement cycle 1.12 kg; horizon 18 years 1.4 kg, horizon 20 years 0.0 kg
+  Metering system: allocated 36.44 kg; mean over one replacement cycle 36.44 kg; horizon 18 years 0.0 kg, horizon 26 years 82.0 kg
+D. Gateway against early replacement at equal electricity use
+  Board-class, Brazil                      22.7 kg; metering N* =   0.62, needs 1; low-carbon N* =  20.26, needs 21
+  Board-class, EU                          37.4 kg; metering N* =   1.03, needs 2; low-carbon N* =  33.40, needs 34
+  Board-class, World                       73.9 kg; metering N* =   2.03, needs 3; low-carbon N* =  65.98, needs 66
+  Board-class, India                      105.1 kg; metering N* =   2.88, needs 3; low-carbon N* =  93.84, needs 94
+  Metering-grade, 8.5 kWh/year             92.6 kg; metering N* =   2.54, needs 3; low-carbon N* =  82.72, needs 83
+  Metering-grade carbon, 2.1 W            128.9 kg; metering N* =   3.54, needs 4; low-carbon N* = 115.09, needs 116
+  Metering-grade, 8 W                     318.3 kg; metering N* =   8.73, needs 9; low-carbon N* = 284.17, needs 285
+  Existing gateway, +0.1 W (ASSUMED)        3.2 kg; metering N* =   0.09, needs 1; low-carbon N* =   2.87, needs 3
+  Board-class, 25% allocated (ASSUMED)     18.5 kg; metering N* =   0.51, needs 1; low-carbon N* =  16.50, needs 17
+  Board-class, replaced once               80.4 kg; metering N* =   2.21, needs 3; low-carbon N* =  71.79, needs 72
+E. Electricity savings
+  Brazil  saving that offsets replacement  41.4 kWh/year; full system with 61.6 kWh/year saved   -17.7 kg
+  EU      saving that offsets replacement  21.7 kWh/year; full system with 61.6 kWh/year saved   -67.0 kg
+  World   saving that offsets replacement   9.9 kWh/year; full system with 61.6 kWh/year saved  -189.2 kg
+  India   saving that offsets replacement   6.8 kWh/year; full system with 61.6 kWh/year saved  -293.6 kg
+  9.9 kWh is 38% of 26 kWh [Gaehrs] and 11% of 91 kWh [Weigel]
+  Gateway unit: retires with meter 61.5 kg, reused 27.3 kg; with saving -164.1 and -198.3 kg
+  Unit that retires with the meter repays its production above 16.8 kWh/year
+  Module at 20% of production (ASSUMED): 16.4 kg; board-class gateway N* =   4.51, needs 5
+F. Sensitivity around the board-class case
+  Gateway power 1 W                                38.6 kg; N* =   1.06, needs 2
+  Gateway power 8 W                               263.3 kg; N* =   7.22, needs 8
+  System 123 kg (ASSUMED)                          73.9 kg; N* =   1.35, needs 2
+  System 41 kg (ASSUMED)                           73.9 kg; N* =   4.06, needs 5
+  New system saves 5 kWh/year                      73.9 kg; N* =   4.08, needs 5
+  Half of lost service reused                      73.9 kg; N* =   4.06, needs 5
+  Gateway 6 kg                                     73.4 kg; N* =   2.01, needs 3
+  Gateway 10 kg                                    77.4 kg; N* =   2.12, needs 3
+  Gateway 61.5 kg                                 128.9 kg; N* =   3.54, needs 4
+  Grid 110 g                                       22.7 kg; N* =   0.62, needs 1
+  Grid 670 g                                      105.1 kg; N* =   2.88, needs 3
+  System life 12 years                             73.9 kg; N* =   1.35, needs 2
+  System life 20 years                             73.9 kg; N* =   2.25, needs 3
+  Remaining life 10 years                          90.8 kg; N* =   1.99, needs 2
+  Remaining life 2 years                           23.4 kg; N* =   2.56, needs 3
+  PQC term of 105 g carried by replacement         73.9 kg; N* =   2.02, needs 3
+  All favorable: 110 g, 1 W, 6 kg, 123 kg          13.7 kg; N* =   0.25, needs 1
+  All unfavorable: 670 g, 8 W, 61.5 kg, 41 kg     437.1 kg; N* =  23.99, needs 24
+G. Scenarios for one metering system, kg CO2e
+  scenario                 existing  board  grade | unit   full | unit   full (saving)
+  Central                     0.32    7.4   31.8 | 61.5   36.4 |  -164.1  -189.2
+  Low-carbon grid             0.08    2.3   12.3 | 61.5   36.4 |     7.3   -17.7
+  High-carbon grid            0.47   10.5   43.7 | 61.5   36.4 |  -268.6  -293.6
+  Remaining life 2 years      0.08    2.3   12.6 | 61.5    9.1 |     5.1   -47.3
+  Remaining life 10 years     0.40    9.1   38.2 | 61.5   45.6 |  -220.5  -236.5
+  3 systems per gateway       1.07   24.6  106.1 | 61.5   36.4 |  -164.1  -189.2
+  50 systems per gateway      0.06    1.5    6.4 | 61.5   36.4 |  -164.1  -189.2
+  One watt over eight years equals 32.1 kg of embodied carbon

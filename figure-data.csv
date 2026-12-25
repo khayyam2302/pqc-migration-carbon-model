@@ -1,19 +1,21 @@
 panel,item,low,central,high,unit,source
-6a,New gateway total (divide by N),22.7,73.9,105.1,kg CO2e,calculated for grids of 110 / 458 / 670 g per kWh
-6a,Early replacement sensor,0.48,1.12,2.56,kg CO2e,calculated from pirson2021embodied
-6a,Early replacement smart metering system,,36.4,,kg CO2e,calculated from weigel2021smart
-6b,Gateway embodied carbon 6 to 10 kg,66,66,70,sensors,calculated
-6b,Remaining life 10 to 2 years,65,66,84,sensors,calculated
-6b,Gateway replaced once,66,66,72,sensors,calculated
-6b,Sensor service life 8 to 15 years,53,66,99,sensors,calculated
-6b,Grid 110 to 670 g per kWh,21,66,94,sensors,calculated
-6b,Gateway power 1 to 5 W,35,66,150,sensors,calculated
-6b,Sensor embodied carbon 3.2 to 0.6 kg,29,66,154,sensors,calculated
-6b,"Gateway existing, shared, new",3,17,66,sensors,calculated
-6b,All favorable to all unfavorable,6,66,510,sensors,calculated
-7a,Contour of 40 sensors at 8 years,,1.19,,W,calculated
-7a,Contour of 66 sensors at 8 years,,2.10,,W,calculated
-7a,Contour of 100 sensors at 8 years,,3.29,,W,calculated
-7a,Contour of 150 sensors at 8 years,,5.03,,W,calculated
-7b,New gateway equals full replacement,0.62,2.03,2.88,metering systems,calculated for grids of 110 / 458 / 670 g per kWh
-7b,New gateway equals module (20% share assumed),1.38,4.51,6.41,metering systems,calculated for grids of 110 / 458 / 670 g per kWh
+6a,Board-class gateway total (divide by N),,73.9,,kg CO2e,calculated at 458 g per kWh
+6a,Metering-grade gateway 8 W total (divide by N),,318.3,,kg CO2e,calculated at 458 g per kWh
+6a,Early replacement of metering system,,36.44,,kg CO2e,calculated from weigel2021smart
+6b,Remaining life 10 to 2 years,1.99,2.03,2.56,metering systems,calculated
+6b,System life 12 to 20 years,1.35,2.03,2.25,metering systems,calculated
+6b,Gateway embodied carbon 6 to 61.5 kg,2.01,2.03,3.54,metering systems,calculated
+6b,Lost service half reused,,2.03,4.06,metering systems,calculated
+6b,Electricity saving 0 to 5 kWh a year,,2.03,4.08,metering systems,calculated
+6b,Grid 110 to 670 g per kWh,0.62,2.03,2.88,metering systems,calculated
+6b,System embodied carbon 123 to 41 kg,1.35,2.03,4.06,metering systems,calculated
+6b,Gateway power 1 to 8 W,1.06,2.03,7.22,metering systems,calculated
+6b,All favorable to all unfavorable,0.25,2.03,23.99,metering systems,calculated
+7a,Contour N* = 2 at 0 kg and at 70 kg,0.09,,2.27,W,calculated
+7a,Contour N* = 3 at 0 kg and at 70 kg,1.23,,3.41,W,calculated
+7a,Contour N* = 4 at 0 kg and at 70 kg,2.36,,4.54,W,calculated
+7a,Contour N* = 6 at 0 kg and at 70 kg,4.63,,6.81,W,calculated
+7a,Contour N* = 8 at 0 kg and at 70 kg,6.90,,9.08,W,calculated
+7b,Zero crossing Brazil,,41.4,,kWh/year,calculated
+7b,Zero crossing European Union,,21.7,,kWh/year,calculated
+7b,Zero crossing World,,9.9,,kWh/year,calculated

@@ -2,7 +2,7 @@
 
 **Author:** Muhammad Asghar Khan
 
-This repository holds the calculation script and the input values for a review article on the environmental sustainability of post-quantum cryptographic migration in connected and autonomous devices.
+This repository holds the calculation script and the input values for a review article on the environmental sustainability of post-quantum cryptographic migration in long-lived connected devices.
 
 The script compares the added carbon of migration options for a device in service: firmware upgrade, retrofit with an existing or new gateway, replacement of a module, and early replacement of the whole device.
 
@@ -10,7 +10,7 @@ The script compares the added carbon of migration options for a device in servic
 
 | File | Content |
 |---|---|
-| `calculations.py` | All calculations, in sections A to S |
+| `calculations.py` | All calculations, in sections A to G |
 | `inputs.csv` | Every main input with its unit, source, and basis (published or assumed) |
 | `results.txt` | Output of the script |
 | `figure-data.csv` | Values plotted in the article's break-even and sensitivity figures |
@@ -38,7 +38,14 @@ R is the remaining service life in years, L the service life of a new device, I 
 
 ## Central case
 
-With eight years of remaining life and the 2025 world average grid (458 g CO2e/kWh), a new gateway of 2.1 W causes 73.9 kg CO2e. It adds less carbon than early replacement if it serves at least 66 simple sensors or three smart metering systems.
+One smart metering system (82 kg CO2e of production, 18-year life) has eight years of remaining life on the 2025 world average grid (458 g CO2e/kWh). Early replacement is allocated 36.4 kg CO2e.
+
+| Gateway | Burden | Systems needed at equal electricity use |
+|---|---|---|
+| Board-class, 6.5 kg and 2.1 W | 73.9 kg | 3 |
+| Metering-grade, 61.5 kg and 8 W | 318.3 kg | 9 |
+
+If the new system saves more than about 9.9 kWh a year, early replacement lowers emissions and no gateway threshold exists.
 
 ## Limits
 
