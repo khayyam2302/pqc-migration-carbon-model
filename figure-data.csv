@@ -1,0 +1,19 @@
+panel,item,low,central,high,unit,source
+6a,New gateway total (divide by N),22.7,73.9,105.1,kg CO2e,calculated for grids of 110 / 458 / 670 g per kWh
+6a,Early replacement sensor,0.48,1.12,2.56,kg CO2e,calculated from pirson2021embodied
+6a,Early replacement smart metering system,,36.4,,kg CO2e,calculated from weigel2021smart
+6b,Gateway embodied carbon 6 to 10 kg,66,66,70,sensors,calculated
+6b,Remaining life 10 to 2 years,65,66,84,sensors,calculated
+6b,Gateway replaced once,66,66,72,sensors,calculated
+6b,Sensor service life 8 to 15 years,53,66,99,sensors,calculated
+6b,Grid 110 to 670 g per kWh,21,66,94,sensors,calculated
+6b,Gateway power 1 to 5 W,35,66,150,sensors,calculated
+6b,Sensor embodied carbon 3.2 to 0.6 kg,29,66,154,sensors,calculated
+6b,"Gateway existing, shared, new",3,17,66,sensors,calculated
+6b,All favorable to all unfavorable,6,66,510,sensors,calculated
+7a,Contour of 40 sensors at 8 years,,1.19,,W,calculated
+7a,Contour of 66 sensors at 8 years,,2.10,,W,calculated
+7a,Contour of 100 sensors at 8 years,,3.29,,W,calculated
+7a,Contour of 150 sensors at 8 years,,5.03,,W,calculated
+7b,New gateway equals full replacement,0.62,2.03,2.88,metering systems,calculated for grids of 110 / 458 / 670 g per kWh
+7b,New gateway equals module (20% share assumed),1.38,4.51,6.41,metering systems,calculated for grids of 110 / 458 / 670 g per kWh
