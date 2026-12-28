@@ -2,7 +2,7 @@
 
 **Author:** Muhammad Asghar Khan
 
-This repository holds the calculation script and the input values for a review article on the environmental sustainability of post-quantum cryptographic migration in long-lived connected devices.
+This repository holds the calculation script and the input values for a review article on the post-quantum migration of smart meters and connected urban infrastructure. It implements the carbon-threshold model of the article.
 
 The script compares the added carbon of migration options for a device in service: firmware upgrade, retrofit with an existing or new gateway, replacement of a module, and early replacement of the whole device.
 
