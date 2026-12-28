@@ -38,3 +38,5 @@ Professional UAV service life,3,years,estimated in the source,B,Figliozzi 2017,h
 Battery electric car service life,20,years,published,B,Negri and Bieker 2025,https://theicct.org/publication/electric-cars-life-cycle-analysis-emissions-europe-jul25/
 Remaining service life,8 (2 to 10),years,assumed,A C to G,,
 Low-carbon device service life,10,years,assumed,C D,,
+Board-class gateway service life,10 (5 to 18),years,assumed,I,,
+Metering-grade gateway service life,18,years,published,I,Weigel et al. 2021,https://doi.org/10.3390/su13126834

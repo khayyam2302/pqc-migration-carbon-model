@@ -121,3 +121,72 @@ print("  production  grid     " + "".join(f"{'N = ' + str(N):>9s}" for N in (1, 
 for C in (C_BOARD, C_UNIT):
     for k, i in GRID.items():
         print(f"  {C:5.1f} kg    {k:7s} " + "".join(f"{max_power(N, C, i):9.2f}" for N in (1, 2, 3, 5, 10, 20)))
+
+L_BOARD = 10                     # board-class gateway life, years, ASSUMED (tested from 5 to 18)
+L_GRADE = 18                     # metering-grade gateway life, years, from a grid operator [Weigel 2021]
+
+
+def gateway_life(C=C_BOARD, W=W_BOARD, L=L_BOARD, i=G, R=R0):
+    """Numerator of Eq. (7) with service-life allocation: production charged as C * R / L."""
+    return C * R / L + R * i * W * HOURS / 1000
+
+
+print("I. Production of the gateway: full charge against service-life allocation (kappa = R / (n L_gw))")
+print("  case                                    full charge                    service life")
+rows = [(f"Board-class, {k}", C_BOARD, W_BOARD, L_BOARD, i, R0) for k, i in GRID.items()]
+rows += [(f"Board-class, gateway life {L} years", C_BOARD, W_BOARD, L, G, R0) for L in (5, 18)]
+rows += [("Metering-grade, 8.5 kWh/year", C_UNIT, KWH_LOW / 8.76, L_GRADE, G, R0), ("Metering-grade carbon, 2.1 W", C_UNIT, W_BOARD, L_GRADE, G, R0),
+         ("Metering-grade, 8 W", C_UNIT, W_GRADE, L_GRADE, G, R0)]
+rows += [(f"Board-class, {R} years remaining", C_BOARD, W_BOARD, L_BOARD, G, R) for R in (2, 5, 10)]
+rows += [(f"Metering-grade 8 W, {R} years remaining", C_UNIT, W_GRADE, L_GRADE, G, R) for R in (2, 5, 10)]
+for name, C, W, L, i, R in rows:
+    a, b = gateway(C, W, i, R, math.ceil(R / L)), gateway_life(C, W, L, i, R)
+    print(f"  {name:38s} {a:6.1f} kg {threshold(a, replace(R=R)):24s} | {b:6.1f} kg {threshold(b, replace(R=R))}")
+print("  Power limit, W, world average grid, N = 1, 2, 3, 5, 10, 20")
+for name, C, L in (("Board-class", C_BOARD, L_BOARD), ("Metering-grade", C_UNIT, L_GRADE)):
+    for label, prod in (("full charge", C), ("service life", C * R0 / L)):
+        print(f"  {name:15s} {label:13s} " + "".join(f"{(N * replace() - prod) * 1000 / (R0 * G * HOURS):8.2f}" for N in (1, 2, 3, 5, 10, 20)))
+print("  Scenarios of section G, ten systems unless stated: board and metering-grade 8 W, full charge | service life | full replacement")
+flips = []
+for name, i, R, N in (("Central", G, 8, 10), ("Low-carbon grid", .110, 8, 10), ("High-carbon grid", .670, 8, 10), ("Remaining life 2 years", G, 2, 10),
+                      ("Remaining life 10 years", G, 10, 10), ("3 systems per gateway", G, 8, 3), ("50 systems per gateway", G, 8, 50)):
+    f = [gateway(i=i, R=R) / N, gateway(C_UNIT, 8, i, R) / N]
+    s = [gateway_life(i=i, R=R) / N, gateway_life(C_UNIT, 8, L_GRADE, i, R) / N]
+    r = replace(R=R)
+    flips += [f"{name} ({g})" for g, x, y in zip(("board", "grade"), f, s) if (x < r) != (y < r)]
+    print(f"  {name:24s} {f[0]:6.1f} {f[1]:6.1f} | {s[0]:6.1f} {s[1]:6.1f} | {r:6.1f}")
+print("  Order of retrofit and replacement changes in:", "; ".join(flips) or "none")
+
+print("J. Limiting cases")
+near = lambda x, y: abs(x - y) < 1e-9
+checks = {
+    "R = L charges the whole new device": near(replace(R=L_SYS), C_SYS),
+    "R -> 0 makes replacement free": near(replace(R=0), 0),
+    "R -> 0 leaves the full production of a gateway (full charge)": near(gateway(R=0), C_BOARD),
+    "R -> 0 makes the gateway free (service-life allocation)": near(gateway_life(R=0), 0),
+    "N* does not depend on R under service-life allocation": near(gateway_life(R=2) / replace(R=2), gateway_life(R=10) / replace(R=10)),
+    "N = 1 at P_max equals early replacement": near(gateway(W=max_power(1)), replace()),
+    "Zero gateway power leaves production only": near(gateway(W=0), C_BOARD),
+    "Zero saving leaves C R / L": near(replace(saving=0), C_SYS * R0 / L_SYS),
+    "Saving of C / (L I) brings replacement to zero": near(replace(saving=C_SYS / L_SYS / G), 0),
+    "Gateway production above replacement gives a negative power limit": max_power(1, C_UNIT) < 0,
+    "Eq. (9) inverts Eq. (8)": all(near(gateway(W=max_power(N)) / replace(), N) for N in (1, 2, 3, 5, 10, 20))}
+for name, ok in checks.items():
+    print(f"  {'pass' if ok else 'FAIL'}  {name}")
+assert all(checks.values())
+
+print("K. Combined variation: smallest N by gateway power, grid, and allocation (metering system, 8 years)")
+for i in (.110, .458, .670):
+    for label, fn in (("full charge", lambda C, W, L, i: gateway(C, W, i)), ("service life", lambda C, W, L, i: gateway_life(C, W, L, i))):
+        cells = [math.floor(fn(C, W, L, i) / replace()) + 1 for C, L in ((C_BOARD, L_BOARD), (C_UNIT, L_GRADE)) for W in (1, 2.1, 4, 8)]
+        print(f"  {i * 1000:4.0f} g {label:13s} board 1, 2.1, 4, 8 W: {cells[:4]}   metering-grade: {cells[4:]}")
+
+print("L. Saving above which early replacement also beats a new gateway, kWh/year per system")
+for name, C, W in (("Board-class, 2.1 W", C_BOARD, W_BOARD), ("Metering-grade, 8 W", C_UNIT, W_GRADE)):
+    print(f"  {name:22s} " + ", ".join(f"N = {N}: {(replace() - gateway(C, W) / N) / (R0 * G):.1f}" for N in (3, 5, 10, 20, 50)) + f"; no gateway: {C_SYS / L_SYS / G:.1f}")
+
+print("M. Grid that becomes cleaner: mean intensity over the period 25% below 2025")
+g = .75 * G
+print(f"  board-class {threshold(gateway(i=g), replace())}; metering-grade 8 W {threshold(gateway(C_UNIT, 8, g), replace())}; saving threshold {C_SYS / L_SYS / g:.1f} kWh/year")
+print("N. Sessions per hour of lattice-based cryptography that equal 1% of the allocated replacement (4.6 kg a year)")
+print(f"  {.01 * C_SYS / L_SYS / ((2.633e-3 - .328e-3) * HOURS / 3.6e6 * G):.0f} at the largest BLE increment of 2.3 mJ; {.01 * C_SYS / L_SYS / (.0254 * HOURS / 3.6e6 * G):.0f} at a whole handshake of 25.4 mJ")

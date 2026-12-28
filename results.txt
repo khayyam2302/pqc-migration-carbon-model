@@ -81,3 +81,60 @@ H. Highest continuous gateway power at which a retrofit still adds less than ear
    61.5 kg    EU          -1.70     0.77     3.25     8.20    20.58    45.35
    61.5 kg    World       -0.78     0.35     1.49     3.76     9.44    20.79
    61.5 kg    India       -0.53     0.24     1.02     2.57     6.45    14.21
+I. Production of the gateway: full charge against service-life allocation (kappa = R / (n L_gw))
+  case                                    full charge                    service life
+  Board-class, Brazil                      22.7 kg N* =   0.62, needs 1     |   21.4 kg N* =   0.59, needs 1
+  Board-class, EU                          37.4 kg N* =   1.03, needs 2     |   36.1 kg N* =   0.99, needs 1
+  Board-class, World                       73.9 kg N* =   2.03, needs 3     |   72.6 kg N* =   1.99, needs 2
+  Board-class, India                      105.1 kg N* =   2.88, needs 3     |  103.8 kg N* =   2.85, needs 3
+  Board-class, gateway life 5 years        80.4 kg N* =   2.21, needs 3     |   77.8 kg N* =   2.13, needs 3
+  Board-class, gateway life 18 years       73.9 kg N* =   2.03, needs 3     |   70.3 kg N* =   1.93, needs 2
+  Metering-grade, 8.5 kWh/year             92.6 kg N* =   2.54, needs 3     |   58.5 kg N* =   1.60, needs 2
+  Metering-grade carbon, 2.1 W            128.9 kg N* =   3.54, needs 4     |   94.7 kg N* =   2.60, needs 3
+  Metering-grade, 8 W                     318.3 kg N* =   8.73, needs 9     |  284.1 kg N* =   7.80, needs 8
+  Board-class, 2 years remaining           23.4 kg N* =   2.56, needs 3     |   18.2 kg N* =   1.99, needs 2
+  Board-class, 5 years remaining           48.6 kg N* =   2.13, needs 3     |   45.4 kg N* =   1.99, needs 2
+  Board-class, 10 years remaining          90.8 kg N* =   1.99, needs 2     |   90.8 kg N* =   1.99, needs 2
+  Metering-grade 8 W, 2 years remaining   125.7 kg N* =  13.80, needs 14    |   71.0 kg N* =   7.80, needs 8
+  Metering-grade 8 W, 5 years remaining   222.0 kg N* =   9.75, needs 10    |  177.6 kg N* =   7.80, needs 8
+  Metering-grade 8 W, 10 years remaining  382.5 kg N* =   8.40, needs 9     |  355.1 kg N* =   7.80, needs 8
+  Power limit, W, world average grid, N = 1, 2, 3, 5, 10, 20
+  Board-class     full charge       0.93    2.07    3.20    5.47   11.15   22.51
+  Board-class     service life      0.97    2.11    3.24    5.52   11.19   22.55
+  Metering-grade  full charge      -0.78    0.35    1.49    3.76    9.44   20.79
+  Metering-grade  service life      0.28    1.42    2.55    4.83   10.50   21.86
+  Scenarios of section G, ten systems unless stated: board and metering-grade 8 W, full charge | service life | full replacement
+  Central                     7.4   31.8 |    7.3   28.4 |   36.4
+  Low-carbon grid             2.3   12.3 |    2.1    8.9 |   36.4
+  High-carbon grid           10.5   43.7 |   10.4   40.3 |   36.4
+  Remaining life 2 years      2.3   12.6 |    1.8    7.1 |    9.1
+  Remaining life 10 years     9.1   38.2 |    9.1   35.5 |   45.6
+  3 systems per gateway      24.6  106.1 |   24.2   94.7 |   36.4
+  50 systems per gateway      1.5    6.4 |    1.5    5.7 |   36.4
+  Order of retrofit and replacement changes in: Remaining life 2 years (grade)
+J. Limiting cases
+  pass  R = L charges the whole new device
+  pass  R -> 0 makes replacement free
+  pass  R -> 0 leaves the full production of a gateway (full charge)
+  pass  R -> 0 makes the gateway free (service-life allocation)
+  pass  N* does not depend on R under service-life allocation
+  pass  N = 1 at P_max equals early replacement
+  pass  Zero gateway power leaves production only
+  pass  Zero saving leaves C R / L
+  pass  Saving of C / (L I) brings replacement to zero
+  pass  Gateway production above replacement gives a negative power limit
+  pass  Eq. (9) inverts Eq. (8)
+K. Combined variation: smallest N by gateway power, grid, and allocation (metering system, 8 years)
+   110 g full charge   board 1, 2.1, 4, 8 W: [1, 1, 2, 2]   metering-grade: [2, 3, 3, 4]
+   110 g service life  board 1, 2.1, 4, 8 W: [1, 1, 1, 2]   metering-grade: [1, 2, 2, 3]
+   458 g full charge   board 1, 2.1, 4, 8 W: [2, 3, 4, 8]   metering-grade: [3, 4, 6, 9]
+   458 g service life  board 1, 2.1, 4, 8 W: [2, 2, 4, 8]   metering-grade: [2, 3, 5, 8]
+   670 g full charge   board 1, 2.1, 4, 8 W: [2, 3, 6, 11]   metering-grade: [3, 5, 7, 12]
+   670 g service life  board 1, 2.1, 4, 8 W: [2, 3, 6, 11]   metering-grade: [3, 4, 6, 12]
+L. Saving above which early replacement also beats a new gateway, kWh/year per system
+  Board-class, 2.1 W     N = 3: 3.2, N = 5: 5.9, N = 10: 7.9, N = 20: 8.9, N = 50: 9.5; no gateway: 9.9
+  Metering-grade, 8 W    N = 3: -19.0, N = 5: -7.4, N = 10: 1.3, N = 20: 5.6, N = 50: 8.2; no gateway: 9.9
+M. Grid that becomes cleaner: mean intensity over the period 25% below 2025
+  board-class N* =   1.57, needs 2; metering-grade 8 W N* =   6.97, needs 7; saving threshold 13.3 kWh/year
+N. Sessions per hour of lattice-based cryptography that equal 1% of the allocated replacement (4.6 kg a year)
+  17734 at the largest BLE increment of 2.3 mJ; 1609 at a whole handshake of 25.4 mJ
