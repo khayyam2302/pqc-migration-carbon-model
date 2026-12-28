@@ -107,3 +107,17 @@ for name, i, R, N in (("Central", G, 8, 10), ("Low-carbon grid", .110, 8, 10), (
     print(f"  {name:24s} {gateway(0,.1,i,R)/N:7.2f} {gateway(i=i,R=R)/N:6.1f} {gateway(C_UNIT,8,i,R)/N:6.1f} | {module():.1f} {replace(R=R):6.1f} | "
           f"{module(saving=SAVING,i=i,R=R):7.1f} {replace(saving=SAVING,i=i,R=R):7.1f}")
 print(f"  One watt over eight years equals {R0*G*8.76:.1f} kg of embodied carbon")
+
+
+print("H. Highest continuous gateway power at which a retrofit still adds less than early replacement, W")
+
+
+def max_power(N, C=C_BOARD, i=G, R=R0, n=1, share=1.0):
+    """Eq. (9): power limit for N devices per gateway at equal electricity use, W."""
+    return (N * replace(R=R) / share - n * C) * 1000 / (R * i * HOURS)
+
+
+print("  production  grid     " + "".join(f"{'N = ' + str(N):>9s}" for N in (1, 2, 3, 5, 10, 20)))
+for C in (C_BOARD, C_UNIT):
+    for k, i in GRID.items():
+        print(f"  {C:5.1f} kg    {k:7s} " + "".join(f"{max_power(N, C, i):9.2f}" for N in (1, 2, 3, 5, 10, 20)))

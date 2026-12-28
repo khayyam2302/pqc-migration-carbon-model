@@ -71,3 +71,13 @@ G. Scenarios for one metering system, kg CO2e
   3 systems per gateway       1.07   24.6  106.1 | 61.5   36.4 |  -164.1  -189.2
   50 systems per gateway      0.06    1.5    6.4 | 61.5   36.4 |  -164.1  -189.2
   One watt over eight years equals 32.1 kg of embodied carbon
+H. Highest continuous gateway power at which a retrofit still adds less than early replacement, W
+  production  grid         N = 1    N = 2    N = 3    N = 5   N = 10   N = 20
+    6.5 kg    Brazil       3.88     8.61    13.34    22.80    46.43    93.71
+    6.5 kg    EU           2.03     4.51     6.99    11.94    24.32    49.09
+    6.5 kg    World        0.93     2.07     3.20     5.47    11.15    22.51
+    6.5 kg    India        0.64     1.41     2.19     3.74     7.62    15.39
+   61.5 kg    Brazil      -3.25     1.48     6.21    15.66    39.30    86.57
+   61.5 kg    EU          -1.70     0.77     3.25     8.20    20.58    45.35
+   61.5 kg    World       -0.78     0.35     1.49     3.76     9.44    20.79
+   61.5 kg    India       -0.53     0.24     1.02     2.57     6.45    14.21

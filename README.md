@@ -10,7 +10,7 @@ The script compares the added carbon of migration options for a device in servic
 
 | File | Content |
 |---|---|
-| `calculations.py` | All calculations, in sections A to G |
+| `calculations.py` | All calculations, in sections A to H |
 | `inputs.csv` | Every main input with its unit, source, and basis (published or assumed) |
 | `results.txt` | Output of the script |
 | `figure-data.csv` | Values plotted in the article's break-even and sensitivity figures |
@@ -35,6 +35,7 @@ R is the remaining service life in years, L the service life of a new device, I 
 | Module replacement | κ × n_mod × C_mod + C_inst + R × I × (E_new,mod − E_old,mod) |
 | Gateway retrofit, per device | α × (n × C_gw + R × I × E_gw) / N |
 | Break-even number N* | α × (n × C_gw + R × I × E_gw) / early replacement |
+| Highest gateway power P_max (W) | 1000 / (8760 × R × I) × (N × early replacement / α − n × C_gw) |
 
 ## Central case
 
