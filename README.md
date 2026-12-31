@@ -10,7 +10,7 @@ The script compares the added carbon of migration options for a device in servic
 
 | File | Content |
 |---|---|
-| `calculations.py` | All calculations, in sections A to N |
+| `calculations.py` | All calculations, in sections A to O |
 | `inputs.csv` | Every main input with its unit, source, and basis (published or assumed) |
 | `results.txt` | Output of the script |
 | `figure-data.csv` | Values plotted in the article's break-even and sensitivity figures |

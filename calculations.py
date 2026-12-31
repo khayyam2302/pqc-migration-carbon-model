@@ -190,3 +190,12 @@ g = .75 * G
 print(f"  board-class {threshold(gateway(i=g), replace())}; metering-grade 8 W {threshold(gateway(C_UNIT, 8, g), replace())}; saving threshold {C_SYS / L_SYS / g:.1f} kWh/year")
 print("N. Sessions per hour of lattice-based cryptography that equal 1% of the allocated replacement (4.6 kg a year)")
 print(f"  {.01 * C_SYS / L_SYS / ((2.633e-3 - .328e-3) * HOURS / 3.6e6 * G):.0f} at the largest BLE increment of 2.3 mJ; {.01 * C_SYS / L_SYS / (.0254 * HOURS / 3.6e6 * G):.0f} at a whole handshake of 25.4 mJ")
+
+print("O. Fleet of one million metering systems, central case")
+for name, C, W in (("Board-class, 2.1 W", C_BOARD, W_BOARD), ("Metering-grade, 8 W", C_UNIT, W_GRADE)):
+    for N in (10, 1):
+        units = 1_000_000 // N
+        print(f"  {name:22s} {units:9,d} units: {units * W * HOURS / 1000 / 1e6:5.1f} GWh/year, {units * gateway(C, W) / 1e6:6.1f} kt")
+SAVE = W_GRADE * HOURS / 1000 - 8.5
+print(f"  Early replacement: {replace():.1f} kt; with 8 W units replaced by 8.5 kWh units: {SAVE:.1f} GWh/year saved, {replace() - R0 * G * SAVE:.0f} kt")
+print(f"  Largest lattice-based increment: {(2.633e-3 - .328e-3) * HOURS / 3.6e6 * 1e6:.1f} kWh/year for the fleet")
