@@ -1,21 +1,21 @@
 panel,item,low,central,high,unit,source
-6a,Board-class gateway total (divide by N),,73.9,,kg CO2e,calculated at 458 g per kWh
-6a,Metering-grade gateway 8 W total (divide by N),,318.3,,kg CO2e,calculated at 458 g per kWh
-6a,Early replacement of metering system,,36.44,,kg CO2e,calculated from weigel2021smart
-6b,Remaining life 10 to 2 years,1.99,2.03,2.56,metering systems,calculated
-6b,System life 12 to 20 years,1.35,2.03,2.25,metering systems,calculated
-6b,Gateway embodied carbon 6 to 61.5 kg,2.01,2.03,3.54,metering systems,calculated
-6b,Lost service half reused,,2.03,4.06,metering systems,calculated
-6b,Electricity saving 0 to 5 kWh a year,,2.03,4.08,metering systems,calculated
-6b,Grid 110 to 670 g per kWh,0.62,2.03,2.88,metering systems,calculated
-6b,System embodied carbon 123 to 41 kg,1.35,2.03,4.06,metering systems,calculated
-6b,Gateway power 1 to 8 W,1.06,2.03,7.22,metering systems,calculated
-6b,All favorable to all unfavorable,0.25,2.03,23.99,metering systems,calculated
-7a,Contour N* = 2 at 0 kg and at 70 kg,0.09,,2.27,W,calculated
-7a,Contour N* = 3 at 0 kg and at 70 kg,1.23,,3.41,W,calculated
-7a,Contour N* = 4 at 0 kg and at 70 kg,2.36,,4.54,W,calculated
-7a,Contour N* = 6 at 0 kg and at 70 kg,4.63,,6.81,W,calculated
-7a,Contour N* = 8 at 0 kg and at 70 kg,6.90,,9.08,W,calculated
-7b,Zero crossing Brazil,,41.4,,kWh/year,calculated
-7b,Zero crossing European Union,,21.7,,kWh/year,calculated
-7b,Zero crossing World,,9.9,,kWh/year,calculated
+4a,Board-class gateway total (divide by N),,73.9,,kg CO2e,calculated at 458 g per kWh
+4a,Metering-grade gateway 8 W total (divide by N),,318.3,,kg CO2e,calculated at 458 g per kWh
+4a,Early replacement of metering system,,36.44,,kg CO2e,calculated from weigel2021smart
+4b,Remaining life 10 to 2 years,1.99,2.03,2.56,metering systems,calculated
+4b,System life 12 to 20 years,1.35,2.03,2.25,metering systems,calculated
+4b,Gateway embodied carbon 6 to 61.5 kg,2.01,2.03,3.54,metering systems,calculated
+4b,Lost service half reused,,2.03,4.06,metering systems,calculated
+4b,Electricity saving 0 to 5 kWh a year,,2.03,4.08,metering systems,calculated
+4b,Grid 110 to 670 g per kWh,0.62,2.03,2.88,metering systems,calculated
+4b,System embodied carbon 123 to 41 kg,1.35,2.03,4.06,metering systems,calculated
+4b,Gateway power 1 to 8 W,1.06,2.03,7.22,metering systems,calculated
+4b,All favorable to all unfavorable,0.25,2.03,23.99,metering systems,calculated
+5a,Contour N* = 2 at 0 kg and at 70 kg,0.09,,2.27,W,calculated
+5a,Contour N* = 3 at 0 kg and at 70 kg,1.23,,3.41,W,calculated
+5a,Contour N* = 4 at 0 kg and at 70 kg,2.36,,4.54,W,calculated
+5a,Contour N* = 6 at 0 kg and at 70 kg,4.63,,6.81,W,calculated
+5a,Contour N* = 8 at 0 kg and at 70 kg,6.90,,9.08,W,calculated
+5b,Zero crossing Brazil,,41.4,,kWh/year,calculated
+5b,Zero crossing European Union,,21.7,,kWh/year,calculated
+5b,Zero crossing World,,9.9,,kWh/year,calculated
